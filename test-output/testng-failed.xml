@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [AutomationSuite]" guice-stage="DEVELOPMENT">
+  <test thread-count="5" name="Run on Chrome(failed)">
+    <parameter name="browser" value="chrome"/>
+    <classes>
+      <class name="allrecipes.LoginWithInValidEmail">
+        <methods>
+          <include name="checkLoginWithInValidEmail"/>
+          <include name="quitBrowser"/>
+          <include name="clickOnLoginEmail"/>
+          <include name="launchBrowser"/>
+        </methods>
+      </class> <!-- allrecipes.LoginWithInValidEmail -->
+      <class name="allrecipes.LoginFunctionality">
+        <methods>
+          <include name="quitBrowser"/>
+          <include name="clickOnLoginEmail"/>
+          <include name="launchBrowser"/>
+          <include name="checkLoginWithValidEmail"/>
+        </methods>
+      </class> <!-- allrecipes.LoginFunctionality -->
+    </classes>
+  </test> <!-- Run on Chrome(failed) -->
+  <test thread-count="5" name="Run on Firefox(failed)">
+    <parameter name="browser" value="firefox"/>
+    <classes>
+      <class name="allrecipes.LoginWithInValidEmail">
+        <methods>
+          <include name="checkLoginWithInValidEmail"/>
+          <include name="quitBrowser"/>
+          <include name="clickOnLoginEmail"/>
+          <include name="launchBrowser"/>
+        </methods>
+      </class> <!-- allrecipes.LoginWithInValidEmail -->
+      <class name="allrecipes.ValidateSearchButton">
+        <methods>
+          <include name="quitBrowser"/>
+          <include name="launchBrowser"/>
+          <include name="validateSearchBar"/>
+        </methods>
+      </class> <!-- allrecipes.ValidateSearchButton -->
+      <class name="allrecipes.LoginFunctionality">
+        <methods>
+          <include name="quitBrowser"/>
+          <include name="clickOnLoginEmail"/>
+          <include name="launchBrowser"/>
+          <include name="checkLoginWithValidEmail"/>
+        </methods>
+      </class> <!-- allrecipes.LoginFunctionality -->
+    </classes>
+  </test> <!-- Run on Firefox(failed) -->
+</suite> <!-- Failed suite [AutomationSuite] -->
