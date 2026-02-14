@@ -3,43 +3,48 @@ package allrecipes;
 import java.time.Duration;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 
-public class LoginFunctionality extends Base{
-
+public class LoginFunctionality extends Base {
+	
 	@Test
- public void checkLoginWithValidEmail () {
+	public void clickLoginButton () {
+		
+	WebDriverWait wait = new WebDriverWait (driver,Duration.ofSeconds(10));
 	
-	WebElement LoginButton = driver.findElement(By.className("mntl-utility-nav__sublist-link-text"));
-	
-	LoginButton.click();
+	WebElement loginButton = wait.until(ExpectedConditions.elementToBeClickable(By.className("mntl-utility-nav__sublist-link-text")));
+
+	loginButton.click();
 	
 	}
-
 	@Test
 	public void clickOnLoginEmail() {
 		
-WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(10));
+		WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(10));
+				
+		WebElement emailLogin = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//span[contains(text(),'Log in with Email')]")));
+
+		emailLogin.click();
 		
-WebElement emailLogin = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//span[contains(text(),'Log in with Email')]")));
+		
+		WebElement enterEmailId = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[@id=\"username\"]")));
 
-emailLogin.click();
+		enterEmailId.sendKeys("sunilmundoly@gmail.com");
 
-WebElement enterEmailId = driver.findElement(By.xpath("//input[@id=\"username\"]"));
+		WebElement clickOnLoginButton= wait.until(ExpectedConditions.elementToBeClickable(By.name("login")));
 
-enterEmailId.sendKeys("sunilmundoly@gmail.com");
-
-WebElement clickOnLoginButton= driver.findElement(By.name("login"));
-
-clickOnLoginButton.click();
-
+		clickOnLoginButton.click();
 
 	}
 	
-	
+
 	
 }
+	
+
+	

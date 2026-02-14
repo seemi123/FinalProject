@@ -14,10 +14,10 @@
       </class> <!-- allrecipes.LoginWithInValidEmail -->
       <class name="allrecipes.LoginFunctionality">
         <methods>
+          <include name="clickLoginButton"/>
           <include name="quitBrowser"/>
           <include name="clickOnLoginEmail"/>
           <include name="launchBrowser"/>
-          <include name="checkLoginWithValidEmail"/>
         </methods>
       </class> <!-- allrecipes.LoginFunctionality -->
     </classes>
@@ -33,19 +33,12 @@
           <include name="launchBrowser"/>
         </methods>
       </class> <!-- allrecipes.LoginWithInValidEmail -->
-      <class name="allrecipes.ValidateSearchButton">
-        <methods>
-          <include name="quitBrowser"/>
-          <include name="launchBrowser"/>
-          <include name="validateSearchBar"/>
-        </methods>
-      </class> <!-- allrecipes.ValidateSearchButton -->
       <class name="allrecipes.LoginFunctionality">
         <methods>
+          <include name="clickLoginButton"/>
           <include name="quitBrowser"/>
           <include name="clickOnLoginEmail"/>
           <include name="launchBrowser"/>
-          <include name="checkLoginWithValidEmail"/>
         </methods>
       </class> <!-- allrecipes.LoginFunctionality -->
     </classes>
